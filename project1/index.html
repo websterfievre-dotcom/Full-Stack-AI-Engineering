@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Mi css -->
+   <link rel="stylesheet" href="styles.css" />
+
+    <title>Proyecto FT76</title>
+</head>
+
+<body>
+
+<header>
+    <nav class="nav">
+        <span class="nav__logo">Colorfly Studio</span>
+
+        <ul class="nav__links">
+            <li>
+                <a class="nav__link" href="#generador">Generador</a>
+            </li>
+
+            <li>
+                <a class="nav__link" href="#guardadas">Guardadas</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <section id="generador">
+      <h2>Generar paleta</h2>
+
+      <div class="controles">
+        <button
+          class="boton boton--primario"
+          id="generar"
+        >
+          Generar paleta
+        </button>
+
+        <button
+          class="boton boton--secundario"
+          id="guardar"
+          type="button"
+        >
+          Guardar paleta
+        </button>
+
+        <div class="controles__campo">
+          <label
+            class="controles__label"
+            for="cantidad"
+          >
+            Cantidad de colores
+          </label>
+
+          <select
+            class="select"
+            id="cantidad"
+          >
+            <option value="6">6 colores</option>
+            <option value="8">8 colores</option>
+            <option value="9">9 colores</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="ayuda">
+        Clic sobre un color para copiar su código HEX. Doble clic para bloquearlo y que no cambie al generar una nueva paleta (con teclado: Enter copia, Shift + Enter bloquea/desbloquea).
+      </p>
+
+      <section
+        class="galeria"
+        id="galeria"
+        aria-label="Paleta de colores generada"
+      ></section>
+
+    </section>
+
+    <section id="guardadas">
+      <h2>Paletas guardadas</h2>
+
+      <p class="ayuda" id="guardadasVacio">
+        Todavía no guardaste ninguna paleta.
+      </p>
+
+      <ul class="lista-guardadas" id="listaGuardadas"></ul>
+    </section>
+  </main>
+
+<footer>
+    <p>Colorfly Studio &copy; 2026</p>
+</footer>
+
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+></div>
+
+<script src="index.js"></script>
+</body>
+</html>
