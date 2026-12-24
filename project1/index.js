@@ -2,11 +2,6 @@ const CLAVE_GUARDADAS = "colorfly:paletas";
 
 let paletteState = [];
 
-function generarColorHSL() {
-  const h = Math.round(Math.random() * 360);
-  return "hsl(" + h + ", 70%, 60%)";
-}
-
 function hslToHex(h, s, l) {
   l = l / 100;
 
@@ -25,12 +20,33 @@ function hslToHex(h, s, l) {
 }
 
 function generarColor() {
-  const h = Math.round(Math.random() * 360);
+  const h = Math.floor(Math.random() * 360);
 
   return {
     hsl: `hsl(${h}, 70%, 60%)`,
     hex: hslToHex(h, 70, 60),
   };
+}
+
+// Convierte los códigos de las paletas guardadas en HSL.
+function hexToHsl(hex) {
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  const l = (max + min) / 2;
+  let h = 0;
+  let s = 0;
+  if (delta !== 0) {
+    s = delta / (1 - Math.abs(2 * l - 1));
+    if (max === r) h = ((g - b) / delta) % 6;
+    else if (max === g) h = (b - r) / delta + 2;
+    else h = (r - g) / delta + 4;
+    h = (h * 60 + 360) % 360;
+  }
+  return `hsl(${Math.round(h) % 360}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
 }
 
 /* TOAST (microfeedback) */
@@ -66,21 +82,23 @@ function copiarHex(hex) {
 
 /* SWATCH */
 
-function alternarBloqueo(indice) {
+function alternarBloqueo(indice, control = "copiar") {
   paletteState[indice].locked = !paletteState[indice].locked;
   mostrarToast(paletteState[indice].locked ? "Color bloqueado" : "Color desbloqueado");
   pintarPaleta();
+  galeria.querySelector(`[data-indice="${indice}"] [data-control="${control}"]`)?.focus({ preventScroll: true });
 }
 
 function crearSwatch(item, indice) {
   const swatch = document.createElement("article");
   swatch.className = "swatch" + (item.locked ? " swatch--locked" : "");
+  swatch.dataset.indice = indice;
 
-  const color = document.createElement("div");
+  const color = document.createElement("button");
+  color.type = "button";
+  color.dataset.control = "copiar";
   color.className = "swatch__color";
   color.style.background = item.hex;
-  color.tabIndex = 0;
-  color.setAttribute("role", "button");
   color.setAttribute(
     "aria-label",
     `Color ${item.hex}. Clic para copiar, doble clic para ${item.locked ? "desbloquear" : "bloquear"}.`
@@ -131,9 +149,17 @@ function crearSwatch(item, indice) {
 
   const elCodigo = document.createElement("p");
   elCodigo.className = "swatch__codigo";
-  elCodigo.textContent = item.hsl ? `${item.hex} · ${item.hsl}` : item.hex;
+  elCodigo.textContent = formato.value === "hsl" ? item.hsl : item.hex;
+  const bloqueo = document.createElement("button");
+  bloqueo.type = "button";
+  bloqueo.className = "boton boton--texto swatch__bloqueo";
+  bloqueo.dataset.control = "bloquear";
+  bloqueo.textContent = item.locked ? "Desbloquear" : "Bloquear";
+  bloqueo.setAttribute("aria-label", `Bloqueo del color ${indice + 1}`);
+  bloqueo.setAttribute("aria-pressed", String(item.locked));
+  bloqueo.addEventListener("click", () => alternarBloqueo(indice, "bloquear"));
 
-  info.append(elNombre, elCodigo);
+  info.append(elNombre, elCodigo, bloqueo);
   swatch.append(color, info);
 
   return swatch;
@@ -173,14 +199,25 @@ const guardadasVacio = document.getElementById("guardadasVacio");
 
 function leerGuardadas() {
   try {
-    return JSON.parse(localStorage.getItem(CLAVE_GUARDADAS)) || [];
+    const datos = JSON.parse(localStorage.getItem(CLAVE_GUARDADAS));
+    return Array.isArray(datos) ? datos.filter((p) =>
+      p && typeof p.id === "number" && Array.isArray(p.colores) &&
+      [6, 8, 9].includes(p.colores.length) &&
+      p.colores.every((hex) => typeof hex === "string" && /^#[0-9a-f]{6}$/i.test(hex))
+    ) : [];
   } catch {
     return [];
   }
 }
 
 function guardarEnStorage(paletas) {
-  localStorage.setItem(CLAVE_GUARDADAS, JSON.stringify(paletas));
+  try {
+    localStorage.setItem(CLAVE_GUARDADAS, JSON.stringify(paletas));
+    return true;
+  } catch {
+    mostrarToast("No se pudo guardar en este navegador");
+    return false;
+  }
 }
 
 function pintarGuardadas() {
@@ -226,7 +263,7 @@ function pintarGuardadas() {
 function usarPaleta(paleta) {
   paletteState = paleta.colores.map((hex) => ({
     hex,
-    hsl: null,
+    hsl: hexToHsl(hex),
     locked: false,
   }));
 
@@ -243,7 +280,7 @@ function usarPaleta(paleta) {
 
 function eliminarPaleta(id) {
   const paletas = leerGuardadas().filter((p) => p.id !== id);
-  guardarEnStorage(paletas);
+  if (!guardarEnStorage(paletas)) return;
   pintarGuardadas();
   mostrarToast("Paleta eliminada");
 }
@@ -258,7 +295,7 @@ function guardarPaletaActual() {
     colores: paletteState.map((item) => item.hex),
   });
 
-  guardarEnStorage(paletas);
+  if (!guardarEnStorage(paletas)) return;
   pintarGuardadas();
   mostrarToast("Paleta guardada");
 }
@@ -268,6 +305,11 @@ function guardarPaletaActual() {
 const boton = document.getElementById("generar");
 const selector = document.getElementById("cantidad");
 const botonGuardar = document.getElementById("guardar");
+const formato = document.getElementById("formato");
+formato.addEventListener("change", () => {
+  pintarPaleta();
+  mostrarToast("Formato actualizado");
+});
 
 if (boton) {
   boton.addEventListener("click", function () {
@@ -279,6 +321,7 @@ if (boton) {
 if (selector) {
   selector.addEventListener("change", function () {
     renderPaleta(Number(this.value));
+    mostrarToast("Cantidad actualizada");
   });
 }
 

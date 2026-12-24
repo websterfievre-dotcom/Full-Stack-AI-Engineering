@@ -35,3 +35,11 @@ Capturas:
 
 - Las capturas no son mockups: se generaron ejecutando la app real en un navegador headless y haciendo clic/doble clic/escribiendo como lo haría un usuario, para verificar que cada función descrita realmente ocurre.
 
+
+## 3. Revisión del proyecto (diciembre de 2026)
+
+**Prompt del estudiante:** «this is the first project i can send you the project to addd in my github i alread did it before ... add the quetion in the readme and if the project is not correct pleae correct it create a folder name project1».
+
+**Resultado:** ChatGPT revisó los archivos originales frente a la consigna y la rúbrica. Se conservó el diseño y la tecnología original; se añadió un selector HEX/HSL, reconstrucción HSL de paletas guardadas, un control explícito de bloqueo, mejoras de accesibilidad y manejo de errores de almacenamiento. Se incorporó el enunciado al README principal y una prueba de navegador reproducible. Las capturas históricas de junio permanecen intactas.
+
+**Evidencia:** [selector HSL](Documentación/capturas/revision/01-formato-hsl.png), [bloqueo y copia](Documentación/capturas/revision/02-bloqueo-copia.png), [paleta restaurada](Documentación/capturas/revision/03-paleta-guardada.png), [vista móvil](Documentación/capturas/revision/04-mobile.png). Estas capturas se obtuvieron ejecutando la versión revisada en Chromium con la prueba automatizada.

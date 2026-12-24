@@ -2,7 +2,7 @@
 
 Aplicación web estática e interactiva para generar paletas de colores aleatorias a partir de un único botón principal. Proyecto del Módulo 1 (Fullstack).
 
-## Capturas
+## Capturas originales (junio de 2026)
 
 Ver carpeta [`capturas/`](capturas) para el flujo completo. Algunas vistas:
 
@@ -21,14 +21,14 @@ Ver carpeta [`capturas/`](capturas) para el flujo completo. Algunas vistas:
 ### Obligatorias
 - Botón "Generar paleta" que genera colores aleatorios.
 - Selector de cantidad de colores: 6, 8 o 9.
-- Cada color se genera en HSL y se convierte a HEX; se muestra el código HEX (y el HSL) junto a cada swatch.
+- Cada color se genera en HSL y se convierte a HEX; el selector alterna la visualización entre HEX y HSL sin cambiar los colores.
 - Render dinámico de la grilla según la cantidad elegida.
 - Microfeedback visible: toast (`role="status"`, `aria-live="polite"`) en cada acción relevante (generar, copiar, bloquear/desbloquear, guardar, eliminar, cargar).
 - HTML semántico: `header`, `nav`, `main`, `section`, `article`, `footer`.
 - Accesibilidad básica: `label` asociado al `select`, foco visible (`:focus-visible` con halo de alto contraste) en todos los elementos interactivos, atajos de teclado (`Enter` copia, `Shift+Enter` bloquea/desbloquea).
 
 ### Extra credit
-- **Bloqueo de colores**: doble clic sobre un color lo bloquea (no cambia al generar una nueva paleta); un clic simple copia su HEX.
+- **Bloqueo de colores**: doble clic sobre un color o botón de bloqueo lo bloquea (no cambia al generar una nueva paleta); un clic simple copia su HEX.
 - **Guardado de paletas en `localStorage`** (clave `colorfly:paletas`), con sección "Guardadas" para reutilizarlas o eliminarlas.
 - **Copiar HEX al portapapeles** al hacer clic sobre un color (`navigator.clipboard.writeText`).
 - **Animaciones sutiles**: aparición de cada swatch al renderizar, elevación al pasar el mouse.
@@ -46,13 +46,13 @@ Documentación/
   capturas/             Screenshots del flujo principal
 ```
 
-`index.html`, `styles.css` e `index.js` se mantienen en la raíz del repositorio porque GitHub Pages (modo "Deploy from a branch") solo publica desde la raíz o desde `/docs`.
+`index.html`, `styles.css` e `index.js` se mantienen en la raíz del repositorio de la carpeta `project1`; GitHub Pages puede publicar toda la rama desde la raíz y servir esta carpeta en `/project1/`.
 
 ## Decisiones técnicas
 
 - **Sin frameworks ni build step**: HTML/CSS/JS vanilla, para que el proyecto corra abriendo el archivo directamente o con cualquier servidor estático.
-- **HSL → HEX**: los colores se generan en HSL (matiz aleatorio, saturación y luminosidad fijas para que todos los colores tengan buen contraste) y se convierten a HEX con una función propia (`hslToHex`), evitando dependencias externas.
-- **Un único listener para copiar/bloquear**: en vez de un botón de candado separado, el mismo color usa un pequeño temporizador (300ms) para distinguir clic simple (copiar) de doble clic (bloquear), evitando que un doble clic dispare la copia dos veces.
+- **HSL → HEX**: los colores se generan en HSL (matiz aleatorio, saturación y luminosidad fijas para mantener una estética coherente; los códigos se muestran sobre una superficie neutra de alto contraste) y se convierten a HEX con una función propia (`hslToHex`), evitando dependencias externas.
+- **Interacción accesible**: se conserva el temporizador de 300 ms para distinguir clic de doble clic, y se agrega un botón de bloqueo explícito con estado accesible y recuperación de foco.
 - **Estado de la paleta en memoria** (`paletteState`): cada render conserva los colores bloqueados y solo regenera los que no lo están.
 - **Persistencia simple con `localStorage`**: las paletas guardadas son solo un array de códigos HEX; no se persiste el estado de bloqueo porque no aplica al reutilizar una paleta guardada.
 
@@ -65,26 +65,37 @@ Documentación/
 | [`1d0ad9c`](https://github.com/WebsterFever/ProyectoM1_WebsterFievre/commit/1d0ad9c) | 2026-06-22 21:52 | add readme |
 | [`ce00c21`](https://github.com/WebsterFever/ProyectoM1_WebsterFievre/commit/ce00c21) | 2026-06-24 22:38 | add new features |
 
-Ver historial completo: https://github.com/WebsterFever/ProyectoM1_WebsterFievre/commits/main
+Historial del repositorio original: https://github.com/WebsterFever/ProyectoM1_WebsterFievre/commits/main
 
 ## Cómo ejecutar localmente
 
-No requiere instalación. Cualquiera de estas opciones funciona:
+Abre `project1/index.html` con Live Server en VS Code o ejecuta desde `project1`:
 
-1. **Abrir directamente**: doble clic en `index.html` (protocolo `file://`). Todo funciona excepto que algunos navegadores restringen `navigator.clipboard` fuera de `https`/`localhost`; si el copiado al portapapeles no funciona, usar la opción 2.
-2. **Servidor estático local** (recomendado):
-   ```bash
-   cd ProyectoM1_WebsterFievre
-  
-   ```
-   con la extensión "Live Server" de VS Code.
+```powershell
+py -m http.server 8000
+```
+
+Visita http://localhost:8000. El navegador necesita HTTPS o localhost para el portapapeles. No hay instalación para la aplicación.
 
 ## Cómo desplegar en GitHub Pages
 
-1. Hacer push del contenido del repositorio (con `index.html` en la raíz) a GitHub (rama `main`).
-2. En el repo: **Settings → Pages**.
-3. En "Build and deployment" elegir **Deploy from a branch**, rama `main`, carpeta `/ (root)`.
-4. Guardar y esperar 1-2 minutos; GitHub Pages publica la URL (`https://<usuario>.github.io/<repo>/`).
-5. Verificar que la app cargue y funcione igual que en local (generar, bloquear, copiar, guardar).
+En el repositorio Full-Stack-AI-Engineering, ve a Settings → Pages → Deploy from a branch → main → / (root) → Save. Cuando termine, abre https://websterfievre-dotcom.github.io/Full-Stack-AI-Engineering/project1/. Comprueba que el sitio está disponible; esta URL depende de activar Pages.
 
-**Demo en vivo:** https://websterfever.github.io/ProyectoM1_WebsterFievre/
+La [demo original de junio de 2026](https://websterfever.github.io/ProyectoM1_WebsterFievre/) sigue siendo una referencia histórica; no representa las nuevas correcciones de esta revisión.
+
+## Revisión de diciembre de 2026
+
+- Selector HEX/HSL (la rúbrica requiere alternar formatos).
+- Al recuperar paletas guardadas se reconstruye el HSL.
+- Botón de bloqueo con foco visible, idioma español, título principal semántico, contraste mejorado y respeto a movimiento reducido.
+- Manejo de datos inválidos o almacenamiento no disponible.
+- Prueba automatizada de navegador en `tests/test_browser.py`; incluye tamaños, formato, bloqueo, copia, guardado, recuperación y diseño móvil.
+
+### Evidencia de la revisión
+
+Prueba automatizada ejecutada en Chromium: 6/8/9 colores, formato, generación, bloqueo, navegación por teclado, copia HEX, guardado, restauración, eliminación, almacenamiento inválido y ausencia de desbordamiento horizontal a 375 px. Sin errores JavaScript durante el recorrido.
+
+- [Selector HSL](capturas/revision/01-formato-hsl.png)
+- [Bloqueo y copia](capturas/revision/02-bloqueo-copia.png)
+- [Paleta restaurada](capturas/revision/03-paleta-guardada.png)
+- [Vista móvil](capturas/revision/04-mobile.png)

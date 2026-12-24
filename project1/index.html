@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,7 +16,7 @@
     <!-- Mi css -->
    <link rel="stylesheet" href="styles.css" />
 
-    <title>Proyecto FT76</title>
+    <title>Colorfly Studio | Generador de paletas</title>
 </head>
 
 <body>
@@ -38,12 +38,13 @@
 </header>
 <main>
     <section id="generador">
-      <h2>Generar paleta</h2>
+      <h1>Generar paleta</h1>
 
       <div class="controles">
         <button
           class="boton boton--primario"
           id="generar"
+          type="button"
         >
           Generar paleta
         </button>
@@ -73,10 +74,17 @@
             <option value="9">9 colores</option>
           </select>
         </div>
+        <div class="controles__campo">
+          <label class="controles__label" for="formato">Formato</label>
+          <select class="select" id="formato">
+            <option value="hex">HEX</option>
+            <option value="hsl">HSL</option>
+          </select>
+        </div>
       </div>
 
       <p class="ayuda">
-        Clic sobre un color para copiar su código HEX. Doble clic para bloquearlo y que no cambie al generar una nueva paleta (con teclado: Enter copia, Shift + Enter bloquea/desbloquea).
+        Clic sobre un color para copiar su código HEX. Doble clic o botón de bloqueo para conservarlo al generar una nueva paleta (con teclado: Enter copia, Shift + Enter bloquea/desbloquea).
       </p>
 
       <section

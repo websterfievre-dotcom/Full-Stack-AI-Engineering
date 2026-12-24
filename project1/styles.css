@@ -67,7 +67,7 @@ body {
 .nav__logo {
   font-family: "Fredoka", sans-serif;
   font-size: 1.8rem;
-  color: var(--color-primario);
+  color: var(--color-primario-oscuro);
 }
 
 .nav__links {
@@ -89,7 +89,7 @@ main {
   padding: 3rem 1rem;
 }
 
-h2 {
+h1, h2 {
   font-family: "Fredoka", sans-serif;
   font-size: 3rem;
   margin-bottom: 1.5rem;
@@ -114,12 +114,12 @@ h2 {
 }
 
 .boton--primario {
-  background: var(--color-primario);
+  background: var(--color-primario-oscuro);
   color: white;
 }
 
 .boton--primario:hover {
-  background: var(--color-primario-oscuro);
+  background: hsl(330, 75%, 32%);
 }
 
 .boton--secundario {
@@ -336,7 +336,7 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  h2 {
+  h1, h2 {
     font-size: 2.2rem;
   }
 }
@@ -353,7 +353,7 @@ footer {
     gap: 1rem;
   }
 
-  h2 {
+  h1, h2 {
     font-size: 1.8rem;
   }
 
@@ -362,3 +362,43 @@ footer {
     align-items: stretch;
   }
 }
+
+/* Ajustes de accesibilidad y pantallas estrechas */
+.controles__campo {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.swatch__color {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.swatch__color:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 9px #152236;
+}
+.swatch__bloqueo {
+  margin-top: .6rem;
+  padding: .35rem 0;
+  text-decoration: underline;
+}
+.swatch__codigo { overflow-wrap: anywhere; }
+.galeria { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.paleta-guardada__franja { min-width: 0; }
+.toast { max-width: calc(100vw - 2rem); text-align: center; }
+@media (max-width: 768px) {
+  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .galeria { grid-template-columns: minmax(0, 1fr); }
+  .paleta-guardada__franja { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .swatch:hover { transform: none; }
+}
+
+#guardadas { margin-top: 3rem; }
