@@ -1,0 +1,23 @@
+{
+  "name": "pim3-chatea-con-tu-personaje",
+  "version": "1.0.0",
+  "description": "SPA para chatear con personajes ficticios usando Google Gemini AI, con routing por History API y Vercel Serverless Functions.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "local": "npx --yes vercel dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "setup:env": "node scripts/setup-env.mjs",
+    "postinstall": "node scripts/setup-env.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "npm run setup:env && npm run build && node --env-file=.env scripts/dev.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
