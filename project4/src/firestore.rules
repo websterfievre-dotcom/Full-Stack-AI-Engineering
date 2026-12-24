@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner() { return signedIn() && request.auth.uid == resource.data.userId; }
+    function validTask(data) {
+      return data.keys().hasOnly(['userId', 'title', 'description', 'completed', 'createdAt', 'updatedAt'])
+        && data.keys().hasAll(['userId', 'title', 'completed', 'createdAt', 'updatedAt'])
+        && data.userId is string
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.title.matches('.*[^\\s].*')
+        && (!('description' in data) || (data.description is string && data.description.size() <= 1000))
+        && data.completed is bool
+        && data.createdAt is int && data.updatedAt is int;
+    }
+    match /tasks/{taskId} {
+      allow read, delete: if owner();
+      allow create: if signedIn() && validTask(request.resource.data)
+        && request.resource.data.userId == request.auth.uid;
+      allow update: if owner() && validTask(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+    // The Admin SDK reserves email quotas; clients cannot access these records.
+    match /_emailLimits/{uid} { allow read, write: if false; }
+  }
+}
